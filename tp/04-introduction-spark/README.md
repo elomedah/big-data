@@ -94,6 +94,12 @@ soumis au cluster du cours utilisent YARN avec `--deploy-mode cluster`.
 - `--master yarn --deploy-mode client` : le driver Spark reste sur la machine de lancement, tandis que les executors tournent dans YARN. Si la commande est lancée depuis le gateway, elle consomme donc les ressources de la gateway.
 - `--master yarn --deploy-mode cluster` : le driver Spark est lui aussi lancé dans YARN. C'est le mode utilisé dans ce TP pour éviter de surcharger la gateway.
 
+Sur le cluster Scaleway, utilisez **2 executors avec 1 Go de RAM par executor**
+pour les applications de ce TP. Adaptez les commandes `spark-submit` ci-dessous
+avec `--conf spark.executor.instances=2` et `--conf spark.executor.memory=1g`
+lorsque vous travaillez sur Scaleway. Les exemples conservent leur configuration
+compatible avec Docker.
+
 ## Exercice 1 - Situer Spark dans l’écosystème Hadoop
 
 Spark n’est pas un système de stockage. Il lit des données depuis HDFS ou d’autres systèmes de stockage, puis exécute des traitements distribués.

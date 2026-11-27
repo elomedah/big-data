@@ -5,6 +5,8 @@ This Terraform project creates the Scaleway infrastructure described in
 
 - 1 public bastion for administration.
 - 1 public student gateway.
+- An optional identical backup gateway for manual failover; see the
+  [backup gateway procedure](../docs/gateway-backup.md).
 - 1 private Hadoop master.
 - Private Hadoop workers. The default is 3 workers in the `tiny` profile and
   5 workers in the `large` teaching profile.

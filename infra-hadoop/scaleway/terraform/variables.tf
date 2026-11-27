@@ -111,6 +111,12 @@ variable "worker_reduced_commercial_type" {
   default     = "DEV1-S"
 }
 
+variable "gateway_backup_enabled" {
+  description = "Create a second gateway with the same compute, disk and security configuration as the primary."
+  type        = bool
+  default     = false
+}
+
 variable "gateway_mode" {
   description = "Gateway compute mode: active for TP sessions, reduced outside TP."
   type        = string

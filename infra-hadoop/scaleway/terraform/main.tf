@@ -77,7 +77,9 @@ locals {
     })
   }
 
-  servers = local.server_profiles[var.cluster_size]
+  servers = merge(local.server_profiles[var.cluster_size], var.gateway_backup_enabled ? {
+    gateway-backup = local.server_profiles[var.cluster_size].gateway
+  } : {})
   admin_ssh_public_key = trimspace(file(pathexpand(var.admin_ssh_public_key_path)))
 
   tags = [
@@ -107,9 +109,10 @@ locals {
   )
 
   private_ip_offsets = merge({
-    bastion  = 10
-    gateway  = 11
-    master   = 12
+    bastion        = 10
+    gateway        = 11
+    gateway-backup = 13
+    master         = 12
   }, {
     for i in range(1, local.max_worker_count + 1) : "worker-${i}" => 20 + i
   })

@@ -3,6 +3,9 @@ bastion ansible_host=${nodes["bastion"].public_ip} private_ip=${nodes["bastion"]
 
 [gateway]
 gateway ansible_host=${nodes["gateway"].private_ip} public_ip=${nodes["gateway"].public_ip} private_ip=${nodes["gateway"].private_ip}
+%{ if contains(keys(nodes), "gateway-backup") ~}
+gateway-backup ansible_host=${nodes["gateway-backup"].private_ip} public_ip=${nodes["gateway-backup"].public_ip} private_ip=${nodes["gateway-backup"].private_ip}
+%{ endif ~}
 
 [masters]
 master ansible_host=${nodes["master"].private_ip} private_ip=${nodes["master"].private_ip}

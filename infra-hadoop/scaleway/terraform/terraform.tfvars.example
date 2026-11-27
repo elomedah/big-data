@@ -4,6 +4,7 @@ student_ssh_cidrs         = ["0.0.0.0/0"]
 student_web_cidrs         = ["0.0.0.0/0"]
 
 # Optional overrides:
+# gateway_backup_enabled = true
 # project_name = "m2-hadoop"
 # region       = "fr-par"
 # zone         = "fr-par-1"

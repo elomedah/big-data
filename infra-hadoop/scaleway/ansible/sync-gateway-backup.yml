@@ -1,0 +1,220 @@
+---
+- name: Copy primary gateway recovery data to the standby
+  hosts: gateway-backup
+  become: true
+  vars:
+    gateway_source: gateway
+  tasks:
+    - name: Require both gateways and an explicit school
+      ansible.builtin.assert:
+        that:
+          - gateway_source in groups['gateway']
+          - inventory_hostname != gateway_source
+          - student_school | default('') in ['ensitech', 'iris', 'efrei']
+          - not ansible_check_mode
+        fail_msg: "Provision both gateways, select student_school, and run without --check. Use --syntax-check for offline validation."
+
+    - name: Validate the selected access file
+      ansible.builtin.command:
+        argv:
+          - "{{ ansible_playbook_python }}"
+          - "{{ playbook_dir }}/../access/validate.py"
+          - "{{ playbook_dir }}/group_vars/student_ssh_keys_{{ student_school }}.yml"
+      delegate_to: localhost
+      become: false
+      changed_when: false
+
+    - name: Load the provisioned student list
+      ansible.builtin.include_vars:
+        file: "{{ playbook_dir }}/group_vars/student_ssh_keys_{{ student_school }}.yml"
+
+    - name: Select teaching home directories
+      ansible.builtin.set_fact:
+        gateway_home_names: "{{ ((student_ssh_keys.keys() | list) + [teacher_user]) | unique | sort }}"
+
+    - name: Validate directory names
+      ansible.builtin.assert:
+        that:
+          - item is match('^[a-z_][a-z0-9_-]*[$]?$')
+          - item not in ['root', 'ubuntu', hadoop_user, 'postgres']
+      loop: "{{ gateway_home_names }}"
+
+    - name: Check accounts on both machines
+      ansible.builtin.command:
+        argv: [id, "{{ item.1 }}"]
+      delegate_to: "{{ item.0 }}"
+      loop: "{{ [gateway_source, inventory_hostname] | product(gateway_home_names) | list }}"
+      changed_when: false
+
+    - name: Create private controller staging directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: gateway-recovery-
+      delegate_to: localhost
+      become: false
+      register: gateway_controller_stage
+
+    - name: Transfer a recovery snapshot
+      block:
+        - name: Create private primary staging directory
+          ansible.builtin.tempfile:
+            state: directory
+            prefix: gateway-recovery-
+          delegate_to: "{{ gateway_source }}"
+          register: gateway_source_stage
+
+        - name: Allow PostgreSQL to write its snapshot
+          ansible.builtin.file:
+            path: "{{ gateway_source_stage.path }}"
+            owner: postgres
+            mode: "0700"
+          delegate_to: "{{ gateway_source }}"
+
+        - name: Snapshot primary Hive catalog
+          ansible.builtin.command:
+            argv: [pg_dump, --format=custom, --file, "{{ gateway_source_stage.path }}/hive.dump", "{{ hive_metastore_db }}"]
+          become_user: postgres
+          delegate_to: "{{ gateway_source }}"
+
+        - name: Snapshot primary teaching files without SSH credentials
+          ansible.builtin.command:
+            argv: "{{ ['tar', '--create', '--gzip', '--file', gateway_source_stage.path + '/homes.tar.gz', '--exclude=*/.ssh', '--exclude=*/.cache', '--directory', '/home', '--'] + gateway_home_names }}"
+          delegate_to: "{{ gateway_source }}"
+
+        - name: Restrict snapshot permissions
+          ansible.builtin.file:
+            path: "{{ gateway_source_stage.path }}/{{ item }}"
+            mode: "0600"
+          delegate_to: "{{ gateway_source }}"
+          loop: [hive.dump, homes.tar.gz]
+
+        - name: Fetch snapshots through controller
+          ansible.builtin.fetch:
+            src: "{{ gateway_source_stage.path }}/{{ item }}"
+            dest: "{{ gateway_controller_stage.path }}/{{ item }}"
+            flat: true
+          delegate_to: "{{ gateway_source }}"
+          loop: [hive.dump, homes.tar.gz]
+
+        - name: Create private backup staging directory
+          ansible.builtin.tempfile:
+            state: directory
+            prefix: gateway-recovery-
+          register: gateway_backup_stage
+
+        - name: Copy snapshots to backup
+          ansible.builtin.copy:
+            src: "{{ gateway_controller_stage.path }}/{{ item }}"
+            dest: "{{ gateway_backup_stage.path }}/{{ item }}"
+            mode: "0600"
+            owner: postgres
+          loop: [hive.dump, homes.tar.gz]
+
+        - name: Allow PostgreSQL to read its snapshot
+          ansible.builtin.file:
+            path: "{{ gateway_backup_stage.path }}"
+            owner: postgres
+            mode: "0700"
+
+        - name: Validate transferred Hive archive before stopping services
+          ansible.builtin.command:
+            argv: [pg_restore, --list, "{{ gateway_backup_stage.path }}/hive.dump"]
+          become_user: postgres
+          changed_when: false
+          no_log: true
+
+        - name: Create persistent private rollback directory
+          ansible.builtin.file:
+            path: /var/backups/gateway-recovery
+            state: directory
+            owner: root
+            group: postgres
+            mode: "0710"
+
+        - name: Create a unique rollback directory
+          ansible.builtin.tempfile:
+            state: directory
+            path: /var/backups/gateway-recovery
+            prefix: before-sync-
+          register: gateway_rollback
+
+        - name: Allow PostgreSQL to save rollback catalog
+          ansible.builtin.file:
+            path: "{{ gateway_rollback.path }}"
+            owner: postgres
+            mode: "0700"
+
+        - name: Save previous standby teaching files
+          ansible.builtin.command:
+            argv: "{{ ['tar', '--create', '--gzip', '--file', gateway_rollback.path + '/homes.tar.gz', '--exclude=*/.ssh', '--exclude=*/.cache', '--directory', '/home', '--'] + gateway_home_names }}"
+
+        - name: Stop standby Hive before replacing its catalog
+          ansible.builtin.systemd:
+            name: "{{ item }}"
+            state: stopped
+          loop: [hive-server2, hive-metastore]
+
+        - name: Save previous standby Hive catalog
+          ansible.builtin.command:
+            argv: [pg_dump, --format=custom, --file, "{{ gateway_rollback.path }}/hive.dump", "{{ hive_metastore_db }}"]
+          become_user: postgres
+
+        - name: Restrict rollback snapshot permissions
+          ansible.builtin.file:
+            path: "{{ gateway_rollback.path }}/{{ item }}"
+            mode: "0600"
+          loop: [hive.dump, homes.tar.gz]
+
+        - name: Restore primary Hive catalog in one transaction
+          ansible.builtin.command:
+            argv: [pg_restore, --clean, --if-exists, --single-transaction, --dbname, "{{ hive_metastore_db }}", "{{ gateway_backup_stage.path }}/hive.dump"]
+          become_user: postgres
+
+        - name: Restore teaching files with account names for ownership
+          ansible.builtin.unarchive:
+            src: "{{ gateway_backup_stage.path }}/homes.tar.gz"
+            dest: /home
+            remote_src: true
+
+        - name: Start standby Hive after successful restore
+          ansible.builtin.systemd:
+            name: "{{ item }}"
+            state: started
+          loop: [hive-metastore, hive-server2]
+
+        - name: Check standby Hive ports
+          ansible.builtin.wait_for:
+            host: 127.0.0.1
+            port: "{{ item }}"
+            timeout: 120
+          loop: ["{{ hive_metastore_port }}", "{{ hive_server2_port }}"]
+
+        - name: Record last successful synchronization
+          ansible.builtin.copy:
+            dest: /var/lib/gateway-backup-last-sync
+            content: |
+              completed_utc={{ now(utc=true, fmt='%Y-%m-%dT%H:%M:%SZ') }}
+              source={{ gateway_source }}
+              school={{ student_school }}
+              rollback={{ gateway_rollback.path }}
+            mode: "0644"
+      always:
+        - name: Remove primary temporary snapshot
+          ansible.builtin.file:
+            path: "{{ gateway_source_stage.path }}"
+            state: absent
+          delegate_to: "{{ gateway_source }}"
+          when: gateway_source_stage.path is defined
+
+        - name: Remove standby temporary snapshot
+          ansible.builtin.file:
+            path: "{{ gateway_backup_stage.path }}"
+            state: absent
+          when: gateway_backup_stage.path is defined
+
+        - name: Remove controller temporary snapshot
+          ansible.builtin.file:
+            path: "{{ gateway_controller_stage.path }}"
+            state: absent
+          delegate_to: localhost
+          become: false

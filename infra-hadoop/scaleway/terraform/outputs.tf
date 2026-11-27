@@ -31,6 +31,11 @@ output "gateway_public_ip" {
   value       = scaleway_instance_ip.public["gateway"].address
 }
 
+output "gateway_backup_public_ip" {
+  description = "Public IP for manual failover to the backup gateway, when enabled."
+  value       = try(scaleway_instance_ip.public["gateway-backup"].address, null)
+}
+
 output "ansible_inventory" {
   description = "Inventory to write to ../ansible/inventory.ini."
   value = templatefile("${path.module}/inventory.ini.tftpl", {

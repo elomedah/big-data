@@ -1,6 +1,14 @@
 student_ssh_keys:
   alexcabrel.tsapikoudjou:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAktEb5ZcyMJXyl9N0h269fEfhA45o5gP2sTIbSce0tt
+  awero.oketokoun:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEvfAd6jIxFcIYy0TyxDsK/TSlm7KFUvgq/6nwccCirL
+  badoz.marius:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAbDiVqKbLcf5P/1fYMWwmo2XZ+zXQX7hah0+UPfnpfM
+  balde.seyni:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHxCBPvGaozuyF9+crHmihc1O6Tdd1zuudZXoisZjyKV
+  belot.thomas:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJJr7UjmW2+THVeSDchJeHwGlDrG6TDMfo62+XJpoWdG
   ben-chamekh.mohamed:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG8H7SzE2vU5g2XxNLGiGecew1Uf1ibi/lu49k2v+PUx
   benhaddya.loqmann:
@@ -13,10 +21,20 @@ student_ssh_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBsXnDMP1BxHcaViS+u6szF4F+bgOWFMnnlQL3lR2AvL
   diallo.marietou:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEm+jV8GzJXIQoe6570BWr73DscWJR6mGBmyW7qiBpJe
+  djaleu.ingrid:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM4ETt1AUUEDy3gz4LamvRxcHUTgQvu7pxe6Wwc9bHtN
   dos-santos.matheo:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKns+wD+8SSAdfAUgN6mG1SHrGkQOz8dsY2+8Kp8oI+P
+  halloumi.idris:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDImaakOpVjMXpJlNyKviEkW0gG92xBb+yKEPjwhpQZN
+  hirchyts.daniil:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEsPWrUOPjl49EPx/CmwxphKT8dOVVskQYm1BlZh9IJf
+  jarrari.ouissal:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEyRpDi6Iy5oj4rASLTT9afh6D+Qg6gmS0N6RSQrNnwR
   ka.fatou:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKr2zrLICSs9mJf1NLlj2kYNPZjdq/R7aLCtyn51REoo
+  karakozian.varoujan:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGJG+5fjcvzQFci43EbiJ0EiiMx0O/IHj2LBJkuSNh1X
   kenmoe.joyce:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOwpQ5jsC60c9kDaYXLBnoTbhMDVlbC4l8EVKlaDtoxS
   keskin.yusuf:
@@ -36,8 +54,10 @@ student_ssh_keys:
   matis.rodier:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP/gGzUU++350BmASfMjHEWr8VB+a9o7Yvwki2FWJjyu
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBX1v8np3fa5Gszn0ZuwqiKVpDuXN8VBQYRTDalwVs0L
+  mouttaki.yasmine:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE371z7exQ2P164hVzs4gKwvCooXAK3BlF3+2NskFf8K
   nouara.marouane:
-  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINUgxaUV0vjWP+ho6B6UGrgSwjuU82CN6ffTXooVOTNS
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBBE2TkCVSW9+SzV8SHJXJ7w8xwy3je9iXMUfNaup8lY
   okoumassoun.elom:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhzCc4T77LepX9aNmNZjfH35VxwWxjDusRhlEhxii3O
   ouari.camelia:
@@ -45,7 +65,7 @@ student_ssh_keys:
   pernon.neil:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEMRTYbAZ3co8RXYMMtKQ/B2nXN0drnTDNXZKFFsld3Q
   perrine.grelet:
-  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHyTE1d17o2wyiUZcDiuD7w9RmS6cdfShAUSDVLwp4SU
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPk1vuGAk/GK7Xs05enlaGacN/BbnVaNImFjPsgGL27f
   rachida.rahmani:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPuoYqcmrjhDZruywp+THqSrTlMmfVt+Aoafmkhwy3lB
   rahmouni.mohamedamine:
@@ -64,12 +84,18 @@ student_ssh_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILKLG3eMGZ7ipdb1wX8HDO2RSuYcSNMMqUeq4lLUr6E/
   servagent.aris:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFU5zVX30EmvXTD4okkOpJ3lOtbk9BEJEYV4i1To0x/g
+  sghiri.arij:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINUC2BVpcprynUcqPT4nF6rHGAozi4HBn6djwFw7Fkay
   singery.stephane:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAkBfvo9RrEg865GoxEbFOM7oOgEQYGTHUVqbWNIQEl6
   tchanme.franck:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGrgbDvS7n7DSzY3EQL0GtrNWI6euc8+upRFrg4Nd//C
   thomas.soline:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKPjrSK2x1JK5RAdTaBvIxkwGBauNOaQrz7JTeq6rBkm
+  wadhah.hmissi:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJzemt+2qAYPGLobwj+0XJFRgZol7/QHxLe6060jDUvV
+  yassine.yara:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG2hqwYrAwmzfrBuCsM6tPBxaJqgdnCQ6whOMdZ77rTa
   yoann.prenom:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9ZItuE0w/KAGqzWdBz1b41ptd/mW1GQ5YB306Umyfm
   yoann.r:
@@ -80,6 +106,3 @@ student_ssh_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHqtg4CnoeauLLMvPWeSX+pu8843HoigPC+KZJ1aF8TA
   yusuf.keskin:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAOl7ahAGC02o0ijpdaBiHgLlvrTGyTn4q7XRy1DA/+j
-  wadhah.hmissi:
-  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJzemt+2qAYPGLobwj+0XJFRgZol7/QHxLe6060jDUvV
-

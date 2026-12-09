@@ -1,4 +1,6 @@
 student_ssh_keys:
+  allan.ekomie:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPUAORUzaMLz53rZUz5E2OVda6Ov2iinVVHQqz5ebvo6
   amestoun.chadi:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2CT1xG4a8mUeoRAz+/ECH161CygC7LxKGTcQL/6OEM
   cisse.abdoulaye:

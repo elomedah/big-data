@@ -21,8 +21,6 @@ student_ssh_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBkqkM465X6jUrr2SpbI2oiW+TyLq2nkr0ADWOf1AakG
   brignone.anissa:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBsXnDMP1BxHcaViS+u6szF4F+bgOWFMnnlQL3lR2AvL
-  payong.christina:
-  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDAlCHexseNl074cNR2VIjZPwO0N0tujQrg2and6T1u6 
   diallo.marietou:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEm+jV8GzJXIQoe6570BWr73DscWJR6mGBmyW7qiBpJe
   djaleu.ingrid:
@@ -66,6 +64,8 @@ student_ssh_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhzCc4T77LepX9aNmNZjfH35VxwWxjDusRhlEhxii3O
   ouari.camelia:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIOzp9WOTPbAXunsPER6rIZ3w4jwvMeNezSALgRtXwpj
+  payong.christina:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDAlCHexseNl074cNR2VIjZPwO0N0tujQrg2and6T1u6
   pernon.neil:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEMRTYbAZ3co8RXYMMtKQ/B2nXN0drnTDNXZKFFsld3Q
   perrine.grelet:
@@ -78,6 +78,8 @@ student_ssh_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO5Vkq5DZ1JLO/O6mmAEi920NTv71KkVKHhmDYNqYDyV
   rakotoarivelo.teddy:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAXoo0DkRoZqElcM2uesELapcA8lUoNZSVrTVW2x0fLn
+  ralaimbola.harenasoa:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDOPDVYrjygBZTcIjPZmzmo6+ZYtLjCB20UFsClzyOaX
   rodier.matis:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILMQe3mn3WWeNB/Xwp7WPsIKmJkAITkTT2uTpa9rcrCj
   said.sami:

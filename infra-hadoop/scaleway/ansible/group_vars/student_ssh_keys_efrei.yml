@@ -94,6 +94,8 @@ student_ssh_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILKLG3eMGZ7ipdb1wX8HDO2RSuYcSNMMqUeq4lLUr6E/
   servagent.aris:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFU5zVX30EmvXTD4okkOpJ3lOtbk9BEJEYV4i1To0x/g
+  sghaier.souhaib:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFL9U5esmQfXFwtnKpu3x7H7IMRygGqAAjjqtPqIlC4d
   sghiri.arij:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINUC2BVpcprynUcqPT4nF6rHGAozi4HBn6djwFw7Fkay
   singery.stephane:
